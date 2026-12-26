@@ -1,582 +1,563 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>DecideForMe AI | Better decisions, less overthinking</title>
-        <meta
-            name="description"
-            content="DecideForMe AI turns a tough decision into a clear answer: options, trade-offs and a recommendation. Pay-as-you-go credits that never expire."
-        />
-        <!-- Keep inline: applies saved theme before first paint (prevents flash) -->
-        <script>
-            try {
-                var t = localStorage.getItem("theme");
-                if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
-            } catch (e) {}
-        </script>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-            rel="stylesheet"
-        />
-        <link rel="stylesheet" href="style.css" />
-    </head>
-    <body>
-        <header>
-            <div class="hbar">
-                <a href="#top" class="logo"><span class="orb"></span><span class="lt">DecideForMe AI</span></a>
-                <nav class="main" aria-label="Main">
-                    <a href="#about">About</a><a href="#how">How it works</a><a href="#pricing">Pricing</a>
-                </nav>
-                <div class="hr">
-                    <div class="tw">
-                        <button
-                            class="tbtn"
-                            id="tbtn"
-                            aria-label="Theme"
-                            aria-haspopup="menu"
-                            aria-expanded="false"
-                        ></button>
-                        <div class="tmenu" id="tmenu" role="menu" aria-label="Theme">
-                            <button role="menuitemradio" data-t="light">
-                                <i data-i="sun"></i>Light<i data-i="check" class="ck"></i>
-                            </button>
-                            <button role="menuitemradio" data-t="dark">
-                                <i data-i="moon"></i>Dark<i data-i="check" class="ck"></i>
-                            </button>
-                            <button role="menuitemradio" data-t="system">
-                                <i data-i="monitor"></i>System<i data-i="check" class="ck"></i>
-                            </button>
-                        </div>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DecideForMe AI | Better decisions, less overthinking</title>
+    <meta name="description"
+        content="DecideForMe AI turns a tough decision into a clear answer: options, trade-offs and a recommendation. Pay-as-you-go credits that never expire." />
+    <!-- Keep inline: applies saved theme before first paint (prevents flash) -->
+    <script>
+        try {
+            var t = localStorage.getItem("theme");
+            if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) { }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header>
+        <div class="hbar">
+            <a href="#top" class="logo"><span class="orb"></span><span class="lt">DecideForMe AI</span></a>
+            <nav class="main" aria-label="Main">
+                <a href="#about">About</a><a href="#how">How it works</a><a href="#pricing">Pricing</a>
+            </nav>
+            <div class="hr">
+                <div class="tw">
+                    <button class="tbtn" id="tbtn" aria-label="Theme" aria-haspopup="menu"
+                        aria-expanded="false"></button>
+                    <div class="tmenu" id="tmenu" role="menu" aria-label="Theme">
+                        <button role="menuitemradio" data-t="light">
+                            <i data-i="sun"></i>Light<i data-i="check" class="ck"></i>
+                        </button>
+                        <button role="menuitemradio" data-t="dark">
+                            <i data-i="moon"></i>Dark<i data-i="check" class="ck"></i>
+                        </button>
+                        <button role="menuitemradio" data-t="system">
+                            <i data-i="monitor"></i>System<i data-i="check" class="ck"></i>
+                        </button>
                     </div>
-                    <a href="https://play.google.com/store/apps/details?id=com.decideforme.ai" class="btn-pill">Try<span class="hs">&nbsp;DecideForMe AI</span></a>
-                    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
-                        <i data-i="menu"></i>
-                    </button>
+                </div>
+                <a href="https://play.google.com/store/apps/details?id=com.decideforme.ai" class="btn-pill">Try<span
+                        class="hs">&nbsp;DecideForMe AI</span></a>
+                <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+                    <i data-i="menu"></i>
+                </button>
+            </div>
+        </div>
+        <nav id="mnav" aria-label="Mobile">
+            <a href="#about">About</a><a href="#how">How it works</a><a href="#pricing">Pricing</a>
+            <a href="https://play.google.com/store/apps/details?id=com.decideforme.ai" style="color: var(--text-2)">Sign
+                in</a>
+        </nav>
+    </header>
+
+   <section class="top-video" id="top" aria-label="DecideForMe AI preview">
+            <video class="preview preview--mobile" src="assets/mobile.mp4" autoplay muted loop
+                playsinline preload="auto" aria-label="DecideForMe AI mobile preview"></video>
+            <video class="preview preview--desktop" src="assets/pc.mp4" autoplay muted loop
+                playsinline preload="auto" aria-label="DecideForMe AI desktop preview"></video>
+        </section>
+
+        <main class="wrap">
+        <!-- HERO -->
+        <section class="hero" id="about">
+            <span class="o o1"></span><span class="o o2"></span>
+            <div class="hero-in">
+                <div class="reveal">
+                    <span class="badge"><b></b>Five simple steps</span>
+                </div>
+                <h1 class="reveal">Better decisions,<br /><span>less overthinking.</span></h1>
+                <p class="reveal">
+                    Most people do not struggle to find options, they struggle to weigh them. We do the weighing
+                    with you, explain the reasoning, and give you a next step.
+                </p>
+                <div class="row reveal">
+                    <a href="/login" class="btn pri">Try it now <i data-i="arrow"></i></a>
+                    <a href="#pricing" class="btn sec">View pricing</a>
+                </div>
+                <div class="sec-note reveal">
+                    <span class="ico"><i data-i="shield"></i></span>Secure payments via Cashfree
                 </div>
             </div>
-            <nav id="mnav" aria-label="Mobile">
-                <a href="#about">About</a><a href="#how">How it works</a><a href="#pricing">Pricing</a>
-                <a href="https://play.google.com/store/apps/details?id=com.decideforme.ai" style="color: var(--text-2)">Sign in</a>
-            </nav>
-        </header>
+        </section>
 
-        <main class="wrap" id="top">
-            <!-- HERO -->
-            <section class="hero" id="about">
-                <span class="o o1"></span><span class="o o2"></span>
-                <div class="hero-in">
-                    <div class="reveal">
-                        <span class="badge"><b></b>Five simple steps</span>
-                    </div>
-                    <h1 class="reveal">Better decisions,<br /><span>less overthinking.</span></h1>
-                    <p class="reveal">
-                        Most people do not struggle to find options, they struggle to weigh them. We do the weighing
-                        with you, explain the reasoning, and give you a next step.
-                    </p>
-                    <div class="row reveal">
-                        <a href="/login" class="btn pri">Try it now <i data-i="arrow"></i></a>
-                        <a href="#pricing" class="btn sec">View pricing</a>
-                    </div>
-                    <div class="sec-note reveal">
-                        <span class="ico"><i data-i="shield"></i></span>Secure payments via Cashfree
+        <!-- MARQUEE -->
+        <section class="mq" aria-label="Example decisions">
+            <p>From small choices to life decisions</p>
+            <div class="vp">
+                <div class="tr" id="mq"></div>
+            </div>
+        </section>
+
+        <!-- FACTS -->
+        <div class="strip x4 reveal">
+            <div>
+                <span class="ico sm"><i data-i="inf"></i></span>
+                <div>
+                    <h3>Credits never expire</h3>
+                    <p>Buy once, use any time.</p>
+                </div>
+            </div>
+            <div>
+                <span class="ico sm"><i data-i="refresh"></i></span>
+                <div>
+                    <h3>Auto refund</h3>
+                    <p>Failed analysis? Credit comes back.</p>
+                </div>
+            </div>
+            <div>
+                <span class="ico sm"><i data-i="wallet"></i></span>
+                <div>
+                    <h3>No subscription</h3>
+                    <p>Pay only when you need it.</p>
+                </div>
+            </div>
+            <div>
+                <span class="ico sm"><i data-i="scale"></i></span>
+                <div>
+                    <h3>One clear answer</h3>
+                    <p>Options, trade-offs, recommendation.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- WITH / WITHOUT -->
+        <section class="s">
+            <div class="head">
+                <span class="eyebrow">Why we built it</span>
+                <h2>Deciding should not feel this heavy</h2>
+                <p>
+                    Information is everywhere. What is missing is a calm way to turn it into a choice you feel good
+                    about.
+                </p>
+            </div>
+            <div class="grid g2">
+                <div class="reveal">
+                    <div class="cmp no">
+                        <span class="tag">Without a system</span>
+                        <ul>
+                            <li>
+                                <span class="m"><i data-i="x"></i></span>Ten tabs open, no clear winner
+                            </li>
+                            <li>
+                                <span class="m"><i data-i="x"></i></span>Going around in circles at night
+                            </li>
+                            <li>
+                                <span class="m"><i data-i="x"></i></span>Asking five people, getting five answers
+                            </li>
+                            <li>
+                                <span class="m"><i data-i="x"></i></span>Deciding late, or not at all
+                            </li>
+                        </ul>
                     </div>
                 </div>
-            </section>
+                <div class="reveal">
+                    <div class="cmp yes">
+                        <span class="tag" style="position: relative">With DecideForMe AI</span>
+                        <ul>
+                            <li>
+                                <span class="m"><i data-i="check"></i></span>Options compared in one place
+                            </li>
+                            <li>
+                                <span class="m"><i data-i="check"></i></span>Reasoning you can read and check
+                            </li>
+                            <li>
+                                <span class="m"><i data-i="check"></i></span>Weighted by what matters to you
+                            </li>
+                            <li>
+                                <span class="m"><i data-i="check"></i></span>A next step, and a nudge to take it
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-            <!-- MARQUEE -->
-            <section class="mq" aria-label="Example decisions">
-                <p>From small choices to life decisions</p>
-                <div class="vp"><div class="tr" id="mq"></div></div>
-            </section>
+        <!-- HOW -->
+        <section class="s" id="how">
+            <div class="head">
+                <span class="eyebrow">How it works</span>
+                <h2>Three steps from stuck to sorted</h2>
+                <p>No setup, no learning curve. Start with the question already in your head.</p>
+            </div>
+            <div class="grid g3">
+                <div class="reveal">
+                    <div class="card step">
+                        <div class="top">
+                            <span class="ico"><i data-i="mic"></i></span><span class="n">1</span>
+                        </div>
+                        <div>
+                            <h3>Type or speak</h3>
+                            <p>Describe your decision the way you would tell a friend. Messy is fine.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <div class="card step">
+                        <div class="top">
+                            <span class="ico"><i data-i="scale"></i></span><span class="n">2</span>
+                        </div>
+                        <div>
+                            <h3>We weigh it with you</h3>
+                            <p>Options are compared side by side, with the trade-offs behind each one.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <div class="card step">
+                        <div class="top">
+                            <span class="ico"><i data-i="pointer"></i></span><span class="n">3</span>
+                        </div>
+                        <div>
+                            <h3>Get a next step</h3>
+                            <p>You get a clear recommendation, plus reminders and check-ins to follow through.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-            <!-- FACTS -->
+        <!-- FEATURES -->
+        <section class="s" id="features">
+            <div class="head">
+                <span class="eyebrow">What you get</span>
+                <h2>Everything you need to decide well</h2>
+                <p>Built around one idea: your decision, your priorities, a clear answer.</p>
+            </div>
+            <div class="bg6">
+                <div class="c3 reveal">
+                    <div class="card bento">
+                        <span class="ico"><i data-i="mic"></i></span>
+                        <div>
+                            <h3>Type or speak your decision</h3>
+                            <p>
+                                Say it out loud while walking, or type it in a minute. Your browser turns voice into
+                                text, and we do not store the audio.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="c3 reveal">
+                    <div class="card bento">
+                        <span class="ico"><i data-i="scale"></i></span>
+                        <div>
+                            <h3>Options and trade-offs</h3>
+                            <p>See each option next to the others, with what you gain and what you give up.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="c2 reveal">
+                    <div class="card bento">
+                        <span class="ico"><i data-i="compass"></i></span>
+                        <div>
+                            <h3>Your priorities</h3>
+                            <p>Rank what matters, like family, health or money, and answers lean towards it.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="c2 reveal">
+                    <div class="card bento">
+                        <span class="ico"><i data-i="bell"></i></span>
+                        <div>
+                            <h3>Follow-through</h3>
+                            <p>Reminders and check-ins, so the decision turns into action.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="c2 reveal">
+                    <div class="card bento">
+                        <span class="ico"><i data-i="clock"></i></span>
+                        <div>
+                            <h3>History</h3>
+                            <p>Every decision is saved. Look back, compare, or delete it any time.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="c3 reveal">
+                    <div class="card bento">
+                        <span class="ico"><i data-i="list"></i></span>
+                        <div>
+                            <h3>Ready-made templates</h3>
+                            <p>Loans, big purchases and more. Fill a short form and get a well-framed question.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="c3 reveal">
+                    <div class="card bento">
+                        <span class="ico"><i data-i="calc"></i></span>
+                        <div>
+                            <h3>Live EMI preview</h3>
+                            <p>For money decisions, see the monthly EMI as you type, before you ask.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- USE CASES -->
+        <section class="s">
+            <div class="head">
+                <span class="eyebrow">Use cases</span>
+                <h2>Try it on a real decision</h2>
+                <p>Pick a topic to see what a question and an answer can look like.</p>
+            </div>
+            <div>
+                <div class="tabs" role="tablist" id="tabs"></div>
+                <div id="cases" style="margin-top: 16px"></div>
+            </div>
+        </section>
+
+        <!-- PRICING -->
+        <section class="s" id="pricing">
+            <div class="head">
+                <span class="eyebrow">Credits</span>
+                <h2>Simple, fair and pay-as-you-go</h2>
+                <p>Credits are like a prepaid balance. Pay securely with Cashfree and keep your credits forever.</p>
+            </div>
+            <!-- TODO: replace names, credits and prices with your real CREDIT_PACKS values (in script.js) -->
+            <div class="packs" id="packs"></div>
             <div class="strip x4 reveal">
                 <div>
                     <span class="ico sm"><i data-i="inf"></i></span>
                     <div>
                         <h3>Credits never expire</h3>
-                        <p>Buy once, use any time.</p>
+                        <p>No monthly resets. Use them whenever you want.</p>
                     </div>
                 </div>
                 <div>
                     <span class="ico sm"><i data-i="refresh"></i></span>
                     <div>
-                        <h3>Auto refund</h3>
-                        <p>Failed analysis? Credit comes back.</p>
+                        <h3>Auto refund on failure</h3>
+                        <p>If an analysis fails, credits come back instantly.</p>
                     </div>
                 </div>
                 <div>
-                    <span class="ico sm"><i data-i="wallet"></i></span>
+                    <span class="ico sm"><i data-i="lock"></i></span>
+                    <div>
+                        <h3>Secure checkout</h3>
+                        <p>Payments are processed by Cashfree, 256-bit encrypted.</p>
+                    </div>
+                </div>
+                <div>
+                    <span class="ico sm"><i data-i="badge"></i></span>
                     <div>
                         <h3>No subscription</h3>
-                        <p>Pay only when you need it.</p>
-                    </div>
-                </div>
-                <div>
-                    <span class="ico sm"><i data-i="scale"></i></span>
-                    <div>
-                        <h3>One clear answer</h3>
-                        <p>Options, trade-offs, recommendation.</p>
+                        <p>Pay only when you buy. No hidden recurring charges.</p>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <!-- WITH / WITHOUT -->
-            <section class="s">
-                <div class="head">
-                    <span class="eyebrow">Why we built it</span>
-                    <h2>Deciding should not feel this heavy</h2>
-                    <p>
-                        Information is everywhere. What is missing is a calm way to turn it into a choice you feel good
-                        about.
-                    </p>
-                </div>
-                <div class="grid g2">
-                    <div class="reveal">
-                        <div class="cmp no">
-                            <span class="tag">Without a system</span>
-                            <ul>
-                                <li>
-                                    <span class="m"><i data-i="x"></i></span>Ten tabs open, no clear winner
-                                </li>
-                                <li>
-                                    <span class="m"><i data-i="x"></i></span>Going around in circles at night
-                                </li>
-                                <li>
-                                    <span class="m"><i data-i="x"></i></span>Asking five people, getting five answers
-                                </li>
-                                <li>
-                                    <span class="m"><i data-i="x"></i></span>Deciding late, or not at all
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="reveal">
-                        <div class="cmp yes">
-                            <span class="tag" style="position: relative">With DecideForMe AI</span>
-                            <ul>
-                                <li>
-                                    <span class="m"><i data-i="check"></i></span>Options compared in one place
-                                </li>
-                                <li>
-                                    <span class="m"><i data-i="check"></i></span>Reasoning you can read and check
-                                </li>
-                                <li>
-                                    <span class="m"><i data-i="check"></i></span>Weighted by what matters to you
-                                </li>
-                                <li>
-                                    <span class="m"><i data-i="check"></i></span>A next step, and a nudge to take it
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </section>
+        <!-- DATA -->
+        <section class="s">
+            <div class="head">
+                <span class="eyebrow">Your data</span>
+                <h2>What happens to what you tell us</h2>
+                <p>Plain answers, so there are no surprises.</p>
+            </div>
+            <div class="strip" style="grid-template-columns: 1fr" id="data"></div>
+            <div class="pay"><i data-i="lock"></i>Payments are processed securely by Cashfree.</div>
+        </section>
 
-            <!-- HOW -->
-            <section class="s" id="how">
-                <div class="head">
-                    <span class="eyebrow">How it works</span>
-                    <h2>Three steps from stuck to sorted</h2>
-                    <p>No setup, no learning curve. Start with the question already in your head.</p>
-                </div>
-                <div class="grid g3">
-                    <div class="reveal">
-                        <div class="card step">
-                            <div class="top">
-                                <span class="ico"><i data-i="mic"></i></span><span class="n">1</span>
-                            </div>
-                            <div>
-                                <h3>Type or speak</h3>
-                                <p>Describe your decision the way you would tell a friend. Messy is fine.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="reveal">
-                        <div class="card step">
-                            <div class="top">
-                                <span class="ico"><i data-i="scale"></i></span><span class="n">2</span>
-                            </div>
-                            <div>
-                                <h3>We weigh it with you</h3>
-                                <p>Options are compared side by side, with the trade-offs behind each one.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="reveal">
-                        <div class="card step">
-                            <div class="top">
-                                <span class="ico"><i data-i="pointer"></i></span><span class="n">3</span>
-                            </div>
-                            <div>
-                                <h3>Get a next step</h3>
-                                <p>You get a clear recommendation, plus reminders and check-ins to follow through.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- FEATURES -->
-            <section class="s" id="features">
-                <div class="head">
-                    <span class="eyebrow">What you get</span>
-                    <h2>Everything you need to decide well</h2>
-                    <p>Built around one idea: your decision, your priorities, a clear answer.</p>
-                </div>
-                <div class="bg6">
-                    <div class="c3 reveal">
-                        <div class="card bento">
-                            <span class="ico"><i data-i="mic"></i></span>
-                            <div>
-                                <h3>Type or speak your decision</h3>
-                                <p>
-                                    Say it out loud while walking, or type it in a minute. Your browser turns voice into
-                                    text, and we do not store the audio.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="c3 reveal">
-                        <div class="card bento">
-                            <span class="ico"><i data-i="scale"></i></span>
-                            <div>
-                                <h3>Options and trade-offs</h3>
-                                <p>See each option next to the others, with what you gain and what you give up.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="c2 reveal">
-                        <div class="card bento">
-                            <span class="ico"><i data-i="compass"></i></span>
-                            <div>
-                                <h3>Your priorities</h3>
-                                <p>Rank what matters, like family, health or money, and answers lean towards it.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="c2 reveal">
-                        <div class="card bento">
-                            <span class="ico"><i data-i="bell"></i></span>
-                            <div>
-                                <h3>Follow-through</h3>
-                                <p>Reminders and check-ins, so the decision turns into action.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="c2 reveal">
-                        <div class="card bento">
-                            <span class="ico"><i data-i="clock"></i></span>
-                            <div>
-                                <h3>History</h3>
-                                <p>Every decision is saved. Look back, compare, or delete it any time.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="c3 reveal">
-                        <div class="card bento">
-                            <span class="ico"><i data-i="list"></i></span>
-                            <div>
-                                <h3>Ready-made templates</h3>
-                                <p>Loans, big purchases and more. Fill a short form and get a well-framed question.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="c3 reveal">
-                        <div class="card bento">
-                            <span class="ico"><i data-i="calc"></i></span>
-                            <div>
-                                <h3>Live EMI preview</h3>
-                                <p>For money decisions, see the monthly EMI as you type, before you ask.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- USE CASES -->
-            <section class="s">
-                <div class="head">
-                    <span class="eyebrow">Use cases</span>
-                    <h2>Try it on a real decision</h2>
-                    <p>Pick a topic to see what a question and an answer can look like.</p>
-                </div>
-                <div>
-                    <div class="tabs" role="tablist" id="tabs"></div>
-                    <div id="cases" style="margin-top: 16px"></div>
-                </div>
-            </section>
-
-            <!-- PRICING -->
-            <section class="s" id="pricing">
-                <div class="head">
-                    <span class="eyebrow">Credits</span>
-                    <h2>Simple, fair and pay-as-you-go</h2>
-                    <p>Credits are like a prepaid balance. Pay securely with Cashfree and keep your credits forever.</p>
-                </div>
-                <!-- TODO: replace names, credits and prices with your real CREDIT_PACKS values (in script.js) -->
-                <div class="packs" id="packs"></div>
-                <div class="strip x4 reveal">
-                    <div>
-                        <span class="ico sm"><i data-i="inf"></i></span>
+        <!-- VALUES -->
+        <section class="s">
+            <div class="head">
+                <span class="eyebrow">Our values</span>
+                <h2>What we stand for</h2>
+            </div>
+            <div class="grid g3">
+                <div class="reveal">
+                    <div class="card val">
+                        <span class="ico"><i data-i="eye"></i></span>
                         <div>
-                            <h3>Credits never expire</h3>
-                            <p>No monthly resets. Use them whenever you want.</p>
+                            <h3>Show the reasoning</h3>
+                            <p>
+                                A recommendation is only useful if you can see why. Every analysis lays out the
+                                trade-offs behind the answer.
+                            </p>
                         </div>
                     </div>
-                    <div>
-                        <span class="ico sm"><i data-i="refresh"></i></span>
+                </div>
+                <div class="reveal">
+                    <div class="card val">
+                        <span class="ico"><i data-i="heart"></i></span>
                         <div>
-                            <h3>Auto refund on failure</h3>
-                            <p>If an analysis fails, credits come back instantly.</p>
+                            <h3>Fair, simple pricing</h3>
+                            <p>
+                                Pay-as-you-go credits, no subscriptions, and a refund of the credit when an analysis
+                                fails.
+                            </p>
                         </div>
                     </div>
-                    <div>
-                        <span class="ico sm"><i data-i="lock"></i></span>
+                </div>
+                <div class="reveal">
+                    <div class="card val">
+                        <span class="ico"><i data-i="lock"></i></span>
                         <div>
-                            <h3>Secure checkout</h3>
-                            <p>Payments are processed by Cashfree, 256-bit encrypted.</p>
-                        </div>
-                    </div>
-                    <div>
-                        <span class="ico sm"><i data-i="badge"></i></span>
-                        <div>
-                            <h3>No subscription</h3>
-                            <p>Pay only when you buy. No hidden recurring charges.</p>
+                            <h3>Respect for your data</h3>
+                            <p>Payments run through Cashfree, and your decisions stay yours.</p>
                         </div>
                     </div>
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <!-- DATA -->
-            <section class="s">
-                <div class="head">
-                    <span class="eyebrow">Your data</span>
-                    <h2>What happens to what you tell us</h2>
-                    <p>Plain answers, so there are no surprises.</p>
-                </div>
-                <div class="strip" style="grid-template-columns: 1fr" id="data"></div>
-                <div class="pay"><i data-i="lock"></i>Payments are processed securely by Cashfree.</div>
-            </section>
-
-            <!-- VALUES -->
-            <section class="s">
-                <div class="head">
-                    <span class="eyebrow">Our values</span>
-                    <h2>What we stand for</h2>
-                </div>
-                <div class="grid g3">
-                    <div class="reveal">
-                        <div class="card val">
-                            <span class="ico"><i data-i="eye"></i></span>
-                            <div>
-                                <h3>Show the reasoning</h3>
-                                <p>
-                                    A recommendation is only useful if you can see why. Every analysis lays out the
-                                    trade-offs behind the answer.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="reveal">
-                        <div class="card val">
-                            <span class="ico"><i data-i="heart"></i></span>
-                            <div>
-                                <h3>Fair, simple pricing</h3>
-                                <p>
-                                    Pay-as-you-go credits, no subscriptions, and a refund of the credit when an analysis
-                                    fails.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="reveal">
-                        <div class="card val">
-                            <span class="ico"><i data-i="lock"></i></span>
-                            <div>
-                                <h3>Respect for your data</h3>
-                                <p>Payments run through Cashfree, and your decisions stay yours.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- DOWNLOAD APP -->
-            <section class="dl reveal" id="download" style="scroll-margin-top: 96px">
-                <span class="o o1"></span><span class="o o2"></span>
-                <div class="tx">
-                    <span class="eyebrow">Get the app</span>
-                    <h2>Take your decisions <span>everywhere.</span></h2>
-                    <p>
-                        Get the DecideForMe AI Android app. Speak your question, compare options and get a clear next
-                        step, right from your phone.
-                    </p>
-                    <ul>
-                        <li>
-                            <span class="m"><i data-i="check"></i></span>Type or speak
-                        </li>
-                        <li>
-                            <span class="m"><i data-i="check"></i></span>Credits never expire
-                        </li>
-                        <li>
-                            <span class="m"><i data-i="check"></i></span>No subscription
-                        </li>
-                    </ul>
-                    <!-- TODO: replace # with your Google Play link -->
-                    <a href="#" class="gp" target="_blank" rel="noopener" aria-label="Get it on Google Play">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path fill="#00A0FF" d="M3.6 1.5 13.1 12 3.6 22.5 3 21.2V2.8z" />
-                            <path fill="#FFD400" d="M16.3 8.8 13.1 12l3.2 3.2 3.8-2.2c1.1-.6 1.1-1.7 0-2.4z" />
-                            <path fill="#00E27A" d="M3.6 1.5 16.3 8.8 13.1 12z" />
-                            <path fill="#FF3A44" d="M3.6 22.5 13.1 12l3.2 3.2z" />
-                        </svg>
-                        <span><small>Get it on</small><b>Google Play</b></span>
-                    </a>
-                </div>
-                <div class="stage" aria-hidden="true">
+        <!-- DOWNLOAD APP -->
+        <section class="dl reveal" id="download" style="scroll-margin-top: 96px">
+            <span class="o o1"></span><span class="o o2"></span>
+            <div class="tx">
+                <span class="eyebrow">Get the app</span>
+                <h2>Take your decisions <span>everywhere.</span></h2>
+                <p>
+                    Get the DecideForMe AI Android app. Speak your question, compare options and get a clear next
+                    step, right from your phone.
+                </p>
+                <ul>
+                    <li>
+                        <span class="m"><i data-i="check"></i></span>Type or speak
+                    </li>
+                    <li>
+                        <span class="m"><i data-i="check"></i></span>Credits never expire
+                    </li>
+                    <li>
+                        <span class="m"><i data-i="check"></i></span>No subscription
+                    </li>
+                </ul>
+                <a href="https://play.google.com/store/apps/details?id=com.decideforme.ai" class="gp" target="_blank" rel="noopener" aria-label="Get it on Google Play">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#00A0FF" d="M3.6 1.5 13.1 12 3.6 22.5 3 21.2V2.8z" />
+                        <path fill="#FFD400" d="M16.3 8.8 13.1 12l3.2 3.2 3.8-2.2c1.1-.6 1.1-1.7 0-2.4z" />
+                        <path fill="#00E27A" d="M3.6 1.5 16.3 8.8 13.1 12z" />
+                        <path fill="#FF3A44" d="M3.6 22.5 13.1 12l3.2 3.2z" />
+                    </svg>
+                    <span><small>Get it on</small><b>Google Play</b></span>
+                </a>
+            </div>
+            <div class="stage">
                     <span class="rg"></span><span class="rg"></span><span class="rg"></span>
-                    <div class="ph">
-                        <div class="scr">
-                            <span class="orb"></span>
-                            <p class="t">What are you<br />deciding today?</p>
-                            <div class="c">Rent or buy a home?</div>
-                            <div class="c">Accept the job offer?</div>
-                            <div class="c">Which laptop to get?</div>
-                            <span class="mic"><i data-i="mic"></i></span>
-                        </div>
-                    </div>
-                    <div class="fc a">
-                        <span class="ico"><i data-i="refresh"></i></span>
-                        <div>
-                            <p>Failed analysis</p>
-                            <b>Credit refunded</b>
-                        </div>
-                    </div>
-                    <div class="fc b">
-                        <div>
-                            <p>Subscriptions</p>
-                            <b style="font-size: 26px; line-height: 1">0</b>
-                        </div>
-                    </div>
+            <video class="preview preview--mobile" src="assets/mobile.mp4" autoplay muted loop
+                playsinline preload="metadata" aria-label="DecideForMe AI mobile preview"></video>
+            <video class="preview preview--desktop" src="assets/pc.mp4" autoplay muted loop
+                playsinline preload="metadata" aria-label="DecideForMe AI desktop preview"></video>
                 </div>
             </section>
 
-            <!-- FAQ -->
-            <section class="s" id="faq" style="scroll-margin-top: 96px">
-                <div class="head">
-                    <span class="eyebrow">FAQ</span>
-                    <h2>Questions people ask</h2>
-                    <p>These cover what people ask most.</p>
-                </div>
-                <div class="faq reveal">
-                    <details open>
-                        <summary>
-                            Do purchased credits ever expire?<span class="ch"><i data-i="down"></i></span>
-                        </summary>
-                        <p>
-                            No. Your credits stay in your wallet permanently until you use them. There are no monthly
-                            resets or expiration dates.
-                        </p>
-                    </details>
-                    <details>
-                        <summary>
-                            What payment methods are supported?<span class="ch"><i data-i="down"></i></span>
-                        </summary>
-                        <p>
-                            Cashfree securely supports UPI (Google Pay, PhonePe, Paytm, BHIM), RuPay, Visa and
-                            Mastercard credit and debit cards, Net Banking across 50+ Indian banks, and leading wallets.
-                        </p>
-                    </details>
-                    <details>
-                        <summary>
-                            What happens if an AI decision generation fails?<span class="ch"
-                                ><i data-i="down"></i
-                            ></span>
-                        </summary>
-                        <p>
-                            If the AI service hits a network error or cannot complete your analysis, your credits are
-                            returned to your balance automatically.
-                        </p>
-                    </details>
-                    <details>
-                        <summary>
-                            Is this a recurring subscription?<span class="ch"><i data-i="down"></i></span>
-                        </summary>
-                        <p>
-                            No. DecideForMe AI is 100% pay-as-you-go. You only pay when you choose to buy credits, with
-                            no recurring or hidden charges.
-                        </p>
-                    </details>
-                    <details>
-                        <summary>
-                            What happens to my decisions and voice input?<span class="ch"><i data-i="down"></i></span>
-                        </summary>
-                        <p>
-                            Your decisions are sent to the AI service to make the analysis and saved to your history.
-                            Voice becomes text in your browser, and this site does not store your audio. You can delete
-                            a decision, clear history, or delete your account anytime.
-                        </p>
-                    </details>
-                </div>
-            </section>
+        <!-- FAQ -->
+        <section class="s" id="faq" style="scroll-margin-top: 96px">
+            <div class="head">
+                <span class="eyebrow">FAQ</span>
+                <h2>Questions people ask</h2>
+                <p>These cover what people ask most.</p>
+            </div>
+            <div class="faq reveal">
+                <details open>
+                    <summary>
+                        Do purchased credits ever expire?<span class="ch"><i data-i="down"></i></span>
+                    </summary>
+                    <p>
+                        No. Your credits stay in your wallet permanently until you use them. There are no monthly
+                        resets or expiration dates.
+                    </p>
+                </details>
+                <details>
+                    <summary>
+                        What payment methods are supported?<span class="ch"><i data-i="down"></i></span>
+                    </summary>
+                    <p>
+                        Cashfree securely supports UPI (Google Pay, PhonePe, Paytm, BHIM), RuPay, Visa and
+                        Mastercard credit and debit cards, Net Banking across 50+ Indian banks, and leading wallets.
+                    </p>
+                </details>
+                <details>
+                    <summary>
+                        What happens if an AI decision generation fails?<span class="ch"><i data-i="down"></i></span>
+                    </summary>
+                    <p>
+                        If the AI service hits a network error or cannot complete your analysis, your credits are
+                        returned to your balance automatically.
+                    </p>
+                </details>
+                <details>
+                    <summary>
+                        Is this a recurring subscription?<span class="ch"><i data-i="down"></i></span>
+                    </summary>
+                    <p>
+                        No. DecideForMe AI is 100% pay-as-you-go. You only pay when you choose to buy credits, with
+                        no recurring or hidden charges.
+                    </p>
+                </details>
+                <details>
+                    <summary>
+                        What happens to my decisions and voice input?<span class="ch"><i data-i="down"></i></span>
+                    </summary>
+                    <p>
+                        Your decisions are sent to the AI service to make the analysis and saved to your history.
+                        Voice becomes text in your browser, and this site does not store your audio. You can delete
+                        a decision, clear history, or delete your account anytime.
+                    </p>
+                </details>
+            </div>
+        </section>
 
-            <!-- CTA -->
-            <section class="cta reveal">
-                <div class="in">
-                    <div>
-                        <div class="kick"><i data-i="badge"></i>No subscription. Credits never expire.</div>
-                        <h2>Ready to try your first decision?</h2>
-                        <p>Start with a credit pack and use it whenever you need.</p>
-                    </div>
-                    <div class="btns">
-                        <a href="/login" class="btn wh">Try it now <i data-i="arrow"></i></a>
-                        <a href="#pricing" class="btn ol">View pricing</a>
-                    </div>
-                </div>
-            </section>
-        </main>
-
-        <footer>
-            <div class="fg">
+        <!-- CTA -->
+        <section class="cta reveal">
+            <div class="in">
                 <div>
-                    <a href="#top" class="logo"><span class="orb"></span>DecideForMe AI</a>
-                    <p class="t">Clear answers for tough decisions.</p>
+                    <div class="kick"><i data-i="badge"></i>No subscription. Credits never expire.</div>
+                    <h2>Ready to try your first decision?</h2>
+                    <p>Start with a credit pack and use it whenever you need.</p>
                 </div>
-                <nav aria-label="Product">
-                    <h2>Product</h2>
-                    <ul>
-                        <li><a href="#features">Features</a></li>
-                        <li><a href="#pricing">Pricing</a></li>
-                        <li><a href="#download">Get the app</a></li>
-                        <li><a href="/wallet">Wallet</a></li>
-                    </ul>
-                </nav>
-                <nav aria-label="Company">
-                    <h2>Company</h2>
-                    <ul>
-                        <li><a href="#about">About</a></li>
-                        <li><a href="/contact">Contact</a></li>
-                    </ul>
-                </nav>
-                <nav aria-label="Terms and policies">
-                    <h2>Terms &amp; Policies</h2>
-                    <ul>
-                        <li><a href="/terms">Terms of Use</a></li>
-                        <li><a href="/privacy">Privacy Policy</a></li>
-                        <li><a href="/refund">Refund Policy</a></li>
-                    </ul>
-                </nav>
+                <div class="btns">
+                    <a href="/login" class="btn wh">Try it now <i data-i="arrow"></i></a>
+                    <a href="#pricing" class="btn ol">View pricing</a>
+                </div>
             </div>
-            <div class="fb">
-                <p>© <span id="yr"></span> DecideForMe AI. All rights reserved.</p>
-                <small>Payments secured by Cashfree · Made in India</small>
-            </div>
-        </footer>
+        </section>
+    </main>
 
-        <script src="script.js"></script>
-    </body>
+    <footer>
+        <div class="fg">
+            <div>
+                <a href="#top" class="logo"><span class="orb"></span>DecideForMe AI</a>
+                <p class="t">Clear answers for tough decisions.</p>
+            </div>
+            <nav aria-label="Product">
+                <h2>Product</h2>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#download">Get the app</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Company">
+                <h2>Company</h2>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Terms and policies">
+                <h2>Terms &amp; Policies</h2>
+                <ul>
+                    <li><a href="/terms">Terms of Use</a></li>
+                    <li><a href="/privacy">Privacy Policy</a></li>
+                    <li><a href="/refund">Refund Policy</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="fb">
+            <p>© <span id="yr"></span> DecideForMe AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
 </html>

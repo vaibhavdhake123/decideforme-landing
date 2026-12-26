@@ -247,6 +247,18 @@ mn.addEventListener("click", (e) => {
     }
 });
 
+/* play only the videos visible on this screen size */
+function syncPreviewVideos() {
+    document.querySelectorAll("video.preview").forEach((video) => {
+        video.muted = true;
+        if (video.offsetParent) video.play().catch(() => {});
+        else video.pause();
+    });
+}
+matchMedia("(max-width: 767px)").addEventListener("change", syncPreviewVideos);
+document.addEventListener("touchstart", syncPreviewVideos, {once: true, passive: true});
+syncPreviewVideos();
+
 /* reveal on scroll */
 const io =
     "IntersectionObserver" in window
